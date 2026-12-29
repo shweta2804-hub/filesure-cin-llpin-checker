@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#14243A"/>
+  <path d="M10 10h12v2H10zM10 14h7v2h-7zM10 18h5v2h-5z" fill="#2563EB"/>
+  <text x="16" y="26" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">F</text>
+</svg>

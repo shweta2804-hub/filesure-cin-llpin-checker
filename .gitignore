@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+coverage/
+*.log
+.idea/
+.vscode/*.code-workspace
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+npm-debug.log*
