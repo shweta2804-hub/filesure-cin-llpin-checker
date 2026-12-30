@@ -131,22 +131,22 @@ Tests were **not** claimed as passed unless actually run. Manual print/PDF, scre
 
 - **Repository:** https://github.com/shweta2804-hub/filesure-cin-llpin-checker
 - **Branch:** `master`
-- **Commit SHA:** `c1b7f0efca4842d3221e40abc83304692ad45fb0` (HEAD)
-- **Commit message:** `docs: update release report with production deployment details`
+- **Commit SHA:** `c6dfba5b713bd2a9fa98ca14f90111ede62c62d5` (HEAD)
+- **Commit message:** `style: improve FileSure UI readability and contrast`
 - **Push result:** `master -> master` (fast-forward, no force-push, no history overwrite)
-- **Files committed:** 6 files (`src/App.tsx`, `src/components/Header.tsx`, `src/tests/privacy.test.tsx`, `README.md`, `docs/manual-verification-checklist.md`, `docs/final-release-report.md`)
-- **Local SHA matches remote SHA:** verified (`c1b7f0e` == origin/master `c1b7f0e`)
+- **Files committed:** 9 files (`src/index.css`, `src/components/StructuralDisclaimer.tsx`, `src/components/Footer.tsx`, `src/components/ResultCard.tsx`, `src/components/ResultRow.tsx`, `src/features/segmentExplainer/components/SegmentExplainer.tsx`, `src/components/SummaryCards.tsx`, `src/components/Hero.tsx`, `src/App.tsx`)
+- **Local SHA matches remote SHA:** verified (`c6dfba5` == origin/master `c6dfba5`)
 - **Working tree:** clean
 
 ### Vercel Production deployment
 
 - **Production URL:** https://filesure-cin-llpin-checker-two.vercel.app
-- **Deployment ID:** `dpl_CShL8Gj3XDpcxymuSGBnVhkoZRah`
+- **Deployment ID:** `dpl_8JVjoES7ouui7QZaUvYLgQCiEGdL`
 - **Environment:** production
 - **Target:** production
 - **Status:** READY
-- **Deployed commit:** `44221a1614630a88f7e743acca7360ccf1d20c2b` (master)
-- **Inspector URL:** https://vercel.com/me-47c7/filesure-cin-llpin-checker/CShL8Gj3XDpcxymuSGBnVhkoZRah
+- **Deployed commit:** `c6dfba5b713bd2a9fa98ca14f90111ede62c62d5` (master)
+- **Inspector URL:** https://vercel.com/me-47c7/filesure-cin-llpin-checker/8JVjoES7ouui7QZaUvYLgQCiEGdL
 
 ### Framework and build configuration (verified via Vercel CLI)
 
