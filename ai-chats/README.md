@@ -1,3 +1,3 @@
-# AI Chat Exports
+# AI Chats
 
-This folder contains genuine unedited Markdown exports of AI conversations used during development. Add files manually. Do not fabricate.
+This folder contains genuine, complete, unedited Markdown exports of AI conversations used during development. Add exports manually; do not fabricate transcripts.

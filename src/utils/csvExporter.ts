@@ -73,7 +73,11 @@ function rowForResult(result: ValidationResult): string[] {
   const original = result.originalInput;
   const normalized = result.normalizedInput;
   const type = result.identifierType;
-  const status = result.isValid ? 'Valid' : 'Invalid';
+  const status = result.errors.some((e) => e.code === 'DUPLICATE')
+    ? 'Duplicate'
+    : result.isValid
+      ? 'Valid'
+      : 'Invalid';
   const verificationLevel = result.verificationLevel;
 
   let listingStatus = '';

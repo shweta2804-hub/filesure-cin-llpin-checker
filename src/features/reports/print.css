@@ -1,0 +1,34 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  [data-print-region='report'],
+  [data-print-region='report'] * {
+    visibility: visible;
+  }
+
+  [data-print-region='report'] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  footer::after {
+    content: 'Page ' counter(page);
+  }
+}

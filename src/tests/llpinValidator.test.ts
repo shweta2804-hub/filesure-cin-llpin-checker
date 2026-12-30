@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { validateLlpin } from '../utils/llpinValidator';
-import { normalizeLine } from '../utils/normalizer';
+import { normalizeLine, normalizeLlpin } from '../utils/normalizer';
 
 describe('validateLlpin', () => {
   it('accepts AAA-1234', () => {
@@ -40,5 +40,10 @@ describe('normalizer', () => {
   it('detects internal whitespace', () => {
     const n = normalizeLine('a b');
     expect(n.hasInternalWhitespace).toBe(true);
+  });
+  it('normalizeLlpin adds hyphen', () => {
+    expect(normalizeLlpin('AAA1234')).toBe('AAA-1234');
+    expect(normalizeLlpin('AAA-1234')).toBe('AAA-1234');
+    expect(normalizeLlpin('XYZ')).toBe('XYZ');
   });
 });

@@ -12,3 +12,7 @@ Thumbs.db
 .env.*
 !.env.example
 npm-debug.log*
+
+.vercel
+.kilo/
+tsconfig.*.tsbuildinfo

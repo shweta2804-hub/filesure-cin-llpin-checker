@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateCsv, escapeCsvField, protectFormula } from '../utils/csvExporter';
+import { generateCsv, escapeCsvField, protectFormula, getCsvFilename } from '../utils/csvExporter';
 import type { ValidationResult } from '../types/validation';
 
 const base: ValidationResult = {
@@ -42,5 +42,12 @@ describe('csvExporter', () => {
     const r: ValidationResult = { ...base, originalInput: 'महाराष्ट्र' };
     const csv = generateCsv([r]);
     expect(csv).toContain('महाराष्ट्र');
+  });
+
+  it('filename includes current date', () => {
+    const name = getCsvFilename();
+    expect(name.startsWith('filesure-cin-llpin-results-')).toBe(true);
+    expect(name.endsWith('.csv')).toBe(true);
+    expect(/\d{4}-\d{2}-\d{2}/.test(name)).toBe(true);
   });
 });

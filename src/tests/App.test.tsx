@@ -21,7 +21,7 @@ describe('App integration', () => {
     render(<App />);
     const input = screen.getByLabelText(/Identifier/i) as HTMLInputElement;
     await user.type(input, 'abc');
-    await user.click(screen.getByRole('button', { name: /Clear/i }));
+    await user.click(screen.getByRole('button', { name: /^Clear$/i }));
     expect(input.value).toBe('');
   });
 });
