@@ -87,7 +87,7 @@ export function SegmentExplainer({ cinInput }: SegmentExplainerProps) {
           (it is {report.identifierLength} character{report.identifierLength === 1 ? '' : 's'} long
           after trimming).
         </p>
-        <p className="mt-2 text-xs text-text-muted">{DISCLAIMER}</p>
+        <p className="mt-2 text-sm text-text-muted">{DISCLAIMER}</p>
       </section>
     );
   }
@@ -95,9 +95,9 @@ export function SegmentExplainer({ cinInput }: SegmentExplainerProps) {
   return (
     <section className="card p-4" ref={stripRef}>
       <h3 className="text-lg font-semibold text-text">CIN segment explainer</h3>
-      <p className="mt-2 text-sm font-mono text-text">{normalized}</p>
-      <p className="mt-1 text-xs text-text-muted">Original: {cinInput}</p>
-      <ul className="mt-4 flex gap-1" role="list" aria-label="CIN segments">
+      <p className="mt-2 font-mono text-sm font-medium text-text">{normalized}</p>
+      <p className="mt-1 text-sm text-text-muted">Original: {cinInput}</p>
+      <ul className="mt-4 flex flex-wrap gap-2" role="list" aria-label="CIN segments">
         {SEGMENT_ORDER.map((key) => {
           const segment = report.segments[key];
           const selected = selectedSegment === key;
@@ -106,7 +106,7 @@ export function SegmentExplainer({ cinInput }: SegmentExplainerProps) {
               key={key}
               data-segment={key}
               ref={selected && key === selectedSegment ? undefined : undefined}
-              className={`rounded px-2 py-1 text-xs font-mono text-center border ${
+              className={`rounded px-3 py-2 text-sm font-mono border ${
                 selected
                   ? 'bg-primary text-white border-primary'
                   : 'bg-background text-text border-border'
@@ -137,37 +137,53 @@ export function SegmentExplainer({ cinInput }: SegmentExplainerProps) {
           return (
             <div
               key={key}
-              className={`flex items-start gap-2 border-l-2 pl-3 pt-1 pb-1 ${
+              className={`border-l-2 pl-3 pt-1 pb-1 ${
                 segment.status.kind === 'pass'
-                  ? 'border-success text-success'
+                  ? 'border-success'
                   : segment.status.kind === 'fail'
-                    ? 'border-error text-error'
+                    ? 'border-error'
                     : segment.status.kind === 'warning'
-                      ? 'border-warning text-warning'
-                      : 'border-border text-text-muted'
+                      ? 'border-warning'
+                      : 'border-border'
               }`}
             >
-              <span className="font-medium">{SEGMENT_LABELS[key]}</span>
-              <span className="font-mono text-xs">{segment.raw}</span>
-              <span>· {statusLabel}</span>
-              {segment.status.kind === 'fail' && <span> ({segment.status.code})</span>}
-              <p className="mt-1 text-xs text-text-muted">
-                {segment.status.kind === 'fail' ? segment.status.message : ''}
-              </p>
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="font-medium text-text">{SEGMENT_LABELS[key]}</span>
+                <span className="font-mono text-sm text-text-muted">{segment.raw}</span>
+                <span
+                  className={`font-medium ${
+                    segment.status.kind === 'pass'
+                      ? 'text-success'
+                      : segment.status.kind === 'fail'
+                        ? 'text-error'
+                        : segment.status.kind === 'warning'
+                          ? 'text-warning'
+                          : 'text-text-muted'
+                  }`}
+                >
+                  · {statusLabel}
+                </span>
+                {segment.status.kind === 'fail' && (
+                  <span className="text-error"> ({segment.status.code})</span>
+                )}
+              </div>
+              {segment.status.kind === 'fail' && segment.status.message && (
+                <p className="mt-1 text-sm text-error">{segment.status.message}</p>
+              )}
               {segment.status.kind === 'warning' && segment.status.message && (
-                <p className="mt-1 text-xs text-warning">{segment.status.message}</p>
+                <p className="mt-1 text-sm text-warning">{segment.status.message}</p>
               )}
               {segment.status.kind === 'pass' && (
-                <p className="mt-1 text-xs text-text-muted">Decoded: {segment.status.decoded}</p>
+                <p className="mt-1 text-sm text-text-muted">Decoded: {segment.status.decoded}</p>
               )}
               {segment.status.kind === 'not-evaluated' && (
-                <p className="mt-1 text-xs text-text-muted">Reason: {segment.status.reason}</p>
+                <p className="mt-1 text-sm text-text-muted">Reason: {segment.status.reason}</p>
               )}
             </div>
           );
         })}
       </div>
-      <p className="mt-4 text-xs text-text-muted">{DISCLAIMER}</p>
+      <p className="mt-4 text-sm text-text-muted">{DISCLAIMER}</p>
     </section>
   );
 }

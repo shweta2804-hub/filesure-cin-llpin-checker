@@ -18,7 +18,9 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {cards.map((card) => (
         <div key={card.label} className="card p-4">
-          <p className="text-xs font-medium uppercase text-text-muted">{card.label}</p>
+          <p className="text-sm font-medium uppercase tracking-wide text-text-muted">
+            {card.label}
+          </p>
           <p className="mt-2 text-2xl font-semibold text-text">{card.value}</p>
         </div>
       ))}

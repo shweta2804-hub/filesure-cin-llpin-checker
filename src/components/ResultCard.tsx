@@ -19,7 +19,7 @@ export function ResultCard({ result, expanded, onToggle, onCopy }: ResultCardPro
     <article className="card p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-xs">{result.normalizedInput}</p>
+          <p className="font-mono text-sm font-medium text-text">{result.normalizedInput}</p>
           <p className="mt-1 text-sm text-text-muted">
             Line {result.lineNumber} · {result.identifierType}
           </p>
@@ -52,12 +52,12 @@ export function ResultCard({ result, expanded, onToggle, onCopy }: ResultCardPro
       {expanded && (
         <div className="mt-3 grid gap-2 text-sm">
           {result.errors.map((error, index) => (
-            <p key={index} className="text-error">
+            <p key={index} className="text-error font-medium">
               {error.message}
             </p>
           ))}
           {result.warnings.map((warning, index) => (
-            <p key={index} className="text-warning">
+            <p key={index} className="text-warning font-medium">
               {warning.message}
             </p>
           ))}

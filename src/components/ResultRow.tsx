@@ -19,13 +19,13 @@ export function ResultRow({ result, expanded, onToggle, onCopy }: ResultRowProps
   return (
     <>
       <tr className="border-t border-border">
-        <td className="p-2">{result.lineNumber}</td>
-        <td className="p-2 font-mono text-xs">{result.normalizedInput}</td>
-        <td className="p-2">{result.identifierType}</td>
-        <td className="p-2">
+        <td className="p-3 text-sm">{result.lineNumber}</td>
+        <td className="p-3 font-mono text-sm text-text">{result.normalizedInput}</td>
+        <td className="p-3 text-sm">{result.identifierType}</td>
+        <td className="p-3">
           <StatusBadge isValid={result.isValid} isDuplicate={isDuplicate} />
         </td>
-        <td className="p-2">
+        <td className="p-3">
           <div className="flex gap-2">
             <button
               type="button"
@@ -65,42 +65,50 @@ export function ResultRow({ result, expanded, onToggle, onCopy }: ResultRowProps
           <td colSpan={5} className="p-4 text-sm">
             <div className="grid gap-2 sm:grid-cols-2">
               <p>
-                <span className="font-medium">Original:</span> {result.originalInput}
+                <span className="font-medium text-text">Original:</span>{' '}
+                <span className="text-text-muted">{result.originalInput}</span>
               </p>
               <p>
-                <span className="font-medium">Verification:</span> {result.verificationLevel}
+                <span className="font-medium text-text">Verification:</span>{' '}
+                <span className="text-text-muted">{result.verificationLevel}</span>
               </p>
               {result.identifierType === 'CIN' && result.isValid && (
                 <>
                   <p>
-                    <span className="font-medium">Listing:</span> {result.decoded.listingStatus}
+                    <span className="font-medium text-text">Listing:</span>{' '}
+                    <span className="text-text-muted">{result.decoded.listingStatus}</span>
                   </p>
                   <p>
-                    <span className="font-medium">Industry:</span> {result.decoded.industryCode}
+                    <span className="font-medium text-text">Industry:</span>{' '}
+                    <span className="text-text-muted">{result.decoded.industryCode}</span>
                   </p>
                   <p>
-                    <span className="font-medium">State:</span> {result.decoded.stateCode}{' '}
-                    {result.decoded.stateName}
+                    <span className="font-medium text-text">State:</span>{' '}
+                    <span className="text-text-muted">
+                      {result.decoded.stateCode} {result.decoded.stateName}
+                    </span>
                   </p>
                   <p>
-                    <span className="font-medium">Year:</span> {result.decoded.incorporationYear}
+                    <span className="font-medium text-text">Year:</span>{' '}
+                    <span className="text-text-muted">{result.decoded.incorporationYear}</span>
                   </p>
                   <p>
-                    <span className="font-medium">Type:</span> {result.decoded.companyType}
+                    <span className="font-medium text-text">Type:</span>{' '}
+                    <span className="text-text-muted">{result.decoded.companyType}</span>
                   </p>
                   <p>
-                    <span className="font-medium">Registration:</span>{' '}
-                    {result.decoded.registrationNumber}
+                    <span className="font-medium text-text">Registration:</span>{' '}
+                    <span className="text-text-muted">{result.decoded.registrationNumber}</span>
                   </p>
                 </>
               )}
               {result.errors.map((error, index) => (
-                <p key={index} className="text-error">
+                <p key={index} className="text-error font-medium">
                   {error.message}
                 </p>
               ))}
               {result.warnings.map((warning, index) => (
-                <p key={index} className="text-warning">
+                <p key={index} className="text-warning font-medium">
                   {warning.message}
                 </p>
               ))}

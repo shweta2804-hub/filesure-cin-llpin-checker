@@ -8,13 +8,15 @@ const COPY =
 export function StructuralDisclaimer({ variant }: StructuralDisclaimerProps) {
   if (variant === 'banner') {
     return (
-      <div className="rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm text-warning">
+      <div className="rounded-lg border border-warning/40 bg-warning/5 p-4 text-sm text-text">
         {COPY}
       </div>
     );
   }
   if (variant === 'print') {
-    return <p className="text-xs text-text-muted">{COPY}</p>;
+    return <p className="text-sm text-text-muted">{COPY}</p>;
   }
-  return <p className="text-xs text-text-muted">{COPY}</p>;
+  return (
+    <div className="rounded-lg border border-border bg-white p-4 text-sm text-text">{COPY}</div>
+  );
 }

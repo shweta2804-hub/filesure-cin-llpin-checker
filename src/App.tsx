@@ -24,6 +24,7 @@ import { Alert } from './components/Alert';
 import { EmptyState } from './components/EmptyState';
 import { AnalyticsDashboard } from './components/AnalyticsDashboard';
 import { FeatureErrorBoundary } from './components/FeatureErrorBoundary';
+import { StructuralDisclaimer } from './components/StructuralDisclaimer';
 import { Footer } from './components/Footer';
 import type { ValidationResult } from './types/validation';
 
@@ -401,11 +402,7 @@ export default function App() {
           </section>
         )}
 
-        <div className="mt-8 text-xs text-text-muted">
-          FileSure performs structural validation only. It does not verify whether a company or LLP
-          exists, is active, or is compliant with MCA records. Official verification requires
-          checking MCA records.
-        </div>
+        <StructuralDisclaimer variant="banner" />
       </main>
       <Footer />
     </div>
