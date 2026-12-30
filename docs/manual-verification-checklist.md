@@ -105,18 +105,17 @@ This checklist records items that still require human verification. Do not mark 
 - Confirm: cells beginning with `=`, `+`, `-`, or `@` are prefixed with `'` (formula-injection guard).
 - Confirm: copied normalized identifier matches the table.
 
-## 13. Privacy panel
+## 13. Privacy safeguards (UI removed; safeguards remain in code)
 
-- Open the Privacy panel from the footer.
-- Confirm: every statement id from `privacyStatements.ts` is rendered.
-- Confirm: none of the prohibited words appear ("secure", "encrypted", "GDPR compliant", "certified", "approved").
-- Confirm: copy matches actual behavior — identifiers processed in browser, nothing saved to browser storage, no application network calls during validation/import.
+- Confirm: no browser storage is used during validation or import.
+- Confirm: no network requests are made during validation or import.
+- Confirm: identifiers are processed entirely in the browser.
+- Confirm: structural validation disclaimer is visible.
 
-## 14. Clear-all-data
+## 14. Removed sections (not present in final UI)
 
-- Validate data, then click Clear all data and Confirm clear.
-- Confirm: input, results, CSV import state, report, filters, sort, and expansion are reset.
-- Confirm: initial empty state is shown and the cleared alert appears.
+- Confirm: Educational Guide, Privacy panel, Clear All Data, Reference, and About sections are absent.
+- Confirm: Header navigation contains only the Validator link.
 - Test: clear while a CSV import/status message is showing; confirm stale results are ignored and empty state returns.
 - Confirm: Cancel leaves data intact.
 

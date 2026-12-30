@@ -3,8 +3,6 @@ import { computeAnalytics } from './features/analytics/logic/computeAnalytics';
 import { buildReportModel, buildReportText } from './features/reports/logic/buildReportModel';
 import { ReportView } from './features/reports/components/ReportView';
 import { SegmentExplainer } from './features/segmentExplainer/components/SegmentExplainer';
-import { EducationGuide } from './features/education/components/EducationGuide';
-import { PrivacyPanel } from './features/privacy/components/PrivacyPanel';
 import { parseIdentifier } from './utils/identifierParser';
 import { useBulkValidation } from './hooks/useBulkValidation';
 import { useCopyToClipboard } from './hooks/useCopyToClipboard';
@@ -26,8 +24,6 @@ import { Alert } from './components/Alert';
 import { EmptyState } from './components/EmptyState';
 import { AnalyticsDashboard } from './components/AnalyticsDashboard';
 import { FeatureErrorBoundary } from './components/FeatureErrorBoundary';
-import { ReferenceSection } from './components/ReferenceSection';
-import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 import type { ValidationResult } from './types/validation';
 
@@ -41,8 +37,6 @@ export default function App() {
   const [reportModel, setReportModel] = useState<ReturnType<typeof buildReportModel> | null>(null);
   const [reportGeneratedSignature, setReportGeneratedSignature] = useState<string | null>(null);
   const [printError, setPrintError] = useState<string | null>(null);
-  const [confirmClear, setConfirmClear] = useState(false);
-  const [clearedMessage, setClearedMessage] = useState<string | null>(null);
   const generateButtonRef = useRef<HTMLButtonElement>(null);
   const clipboard = useCopyToClipboard();
 
@@ -103,18 +97,6 @@ export default function App() {
   function closeReport() {
     setReportModel(null);
     generateButtonRef.current?.focus();
-  }
-
-  function clearAllData() {
-    setSingleInput('');
-    setSingleResult(null);
-    bulk.clear();
-    csvImport.removeFile();
-    setSourceKind('typed');
-    setReportModel(null);
-    setReportGeneratedSignature(null);
-    setConfirmClear(false);
-    setClearedMessage('All data on this page has been cleared.');
   }
 
   function validateSingle() {
@@ -425,26 +407,6 @@ export default function App() {
           checking MCA records.
         </div>
       </main>
-      <FeatureErrorBoundary
-        featureId="education"
-        fallbackMessage="The education guide encountered an error."
-      >
-        <EducationGuide />
-      </FeatureErrorBoundary>
-      <FeatureErrorBoundary
-        featureId="privacy"
-        fallbackMessage="The privacy panel encountered an error."
-      >
-        <PrivacyPanel
-          onClearAll={() => setConfirmClear(true)}
-          confirmClear={confirmClear}
-          onConfirmClear={clearAllData}
-          onCancelClear={() => setConfirmClear(false)}
-          clearedMessage={clearedMessage}
-        />
-      </FeatureErrorBoundary>
-      <ReferenceSection />
-      <AboutSection />
       <Footer />
     </div>
   );

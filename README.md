@@ -34,7 +34,7 @@ Target users: Chartered Accountants, Company Secretaries, lawyers, business owne
 - Intelligent error guidance with deterministic suggestions only (never auto-applied).
 - Printable validation report with structural disclaimer, timestamp, and copy-as-text.
 - Browser printing with pagination, repeated headers, and hidden application controls.
-- Privacy panel with clear-all-data confirmation; nothing is stored in browser storage and nothing is sent to a server.
+- Client-side only: no browser storage, no network requests, no identifier transmission.
 - Structural-only disclaimer throughout the UI and documentation.
 - Responsive layout (desktop/tablet table, mobile cards).
 

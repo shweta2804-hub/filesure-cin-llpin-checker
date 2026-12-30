@@ -10,12 +10,6 @@ export function Header() {
           <a href="#validator" className="text-white/90 hover:text-white">
             Validator
           </a>
-          <a href="#reference" className="text-white/90 hover:text-white">
-            Reference
-          </a>
-          <a href="#about" className="text-white/90 hover:text-white">
-            About
-          </a>
         </nav>
       </div>
     </header>

@@ -63,19 +63,4 @@ describe('privacy', () => {
     expect(fetch).not.toHaveBeenCalled();
     expect(Storage.prototype.setItem).not.toHaveBeenCalled();
   });
-
-  it('clears all data after confirmation without network or storage', () => {
-    spyNetwork();
-    render(<App />);
-    const input = screen.getByLabelText(/Identifier/i);
-    fireEvent.change(input, { target: { value: 'L17110MH1973PLC019786' } });
-    fireEvent.click(screen.getByRole('button', { name: /^Validate$/i }));
-    expect(screen.getByText(/^Status: Valid$/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Clear all data/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Confirm clear/i }));
-    expect((input as HTMLInputElement).value).toBe('');
-    expect(screen.queryByText(/^Status: Valid$/i)).not.toBeInTheDocument();
-    expect(fetch).not.toHaveBeenCalled();
-    expect(Storage.prototype.setItem).not.toHaveBeenCalled();
-  });
 });

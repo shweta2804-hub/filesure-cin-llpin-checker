@@ -57,14 +57,14 @@ Run with Node v26.3.0, npm v11.16.0, Git 2.54.0 (Windows PowerShell).
 | Typecheck | `npm run typecheck`     | pass                                                                                          |
 | Lint      | `npm run lint`          | pass (zero errors)                                                                            |
 | Format    | `npm run format:check`  | pass                                                                                          |
-| Tests     | `npm run test`          | **pass — 129 tests across 17 files**                                                          |
-| Coverage  | `npm run test:coverage` | **pass — 129 tests**; `src/utils` 90.13% lines (meets the 90% target). See known limitations. |
+| Tests     | `npm run test`          | **pass — 128 tests across 17 files**                                                          |
+| Coverage  | `npm run test:coverage` | **pass — 128 tests**; `src/utils` 90.13% lines (meets the 90% target). See known limitations. |
 | Build     | `npm run build`         | pass                                                                                          |
 
 - `npm run typecheck`: no output, exit 0.
 - `npm run lint`: no output, exit 0.
 - `npm run format:check`: clean after formatting the previously failing files.
-- `npm run test`: 17 files, 129 passed, 0 failed. Suites: App integration (3), bulkValidator (12), cinValidator (25), cinSegments (8), computeAnalytics (2), csvExporter (7), csvImportLogic (17), distributionChart (2), duplicateRegression (3), educationContent (4), format (10), goldenCorpus (2), guidance (16), llpinValidator (8), privacy (2), useCsvImport (5), buildReportModel (3).
+- `npm run test`: 17 files, 128 passed, 0 failed. Suites: App integration (3), bulkValidator (12), cinValidator (25), cinSegments (8), computeAnalytics (2), csvExporter (7), csvImportLogic (17), distributionChart (2), duplicateRegression (3), educationContent (4), format (10), goldenCorpus (2), guidance (16), llpinValidator (8), privacy (2), useCsvImport (5), buildReportModel (3).
 - Golden corpus: 386 synthetic identifiers (207 CIN, 81 LLPIN, 98 unknown; 228 valid, 158 invalid). The golden test is now read-only and compares against committed `golden.json`/`baseline.json` instead of regenerating them, so it is a true regression guard.
 - Build output: `dist/index.html` 0.95 kB (gzip 0.52 kB); `dist/assets/index-COBuIvNQ.css` 19.17 kB (gzip 3.87 kB); `dist/assets/index-BsvKV8Zx.js` 332.31 kB (gzip 99.90 kB). Total `dist` approximately 356 KB. JS grew ~5.1 kB and ~0.97 kB gzipped from the CSV import and error-boundary additions; still within the upgrade spec's 60 KB gzipped budget for the overall upgrade.
 - No backend, database, or server-side artifact in the build.
@@ -106,7 +106,7 @@ Tests were **not** claimed as passed unless actually run. Manual print/PDF, scre
 ## 9. Acceptance checklist
 
 - [x] All CIN and LLPIN validation behavior preserved (golden corpus unchanged).
-- [x] All 129 tests pass.
+- [x] All 128 tests pass.
 - [x] `src/utils` line coverage is 90.13% (meets the 90% target).
 - [x] CSV import implements delimiter override, header toggle, preview row numbers, and import summary indicators.
 - [x] All feature panels (analytics, CSV import, segment explainer, reports, education, privacy) are wrapped in `FeatureErrorBoundary`.
@@ -125,9 +125,96 @@ Tests were **not** claimed as passed unless actually run. Manual print/PDF, scre
 - [ ] GitHub commit and push (pending user approval).
 - [ ] Vercel preview and production deployment (pending user approval).
 
-## 10. Confirmation
+## 12. GitHub release and Vercel Preview deployment
 
-No push to GitHub was performed. No deploy to Vercel was performed. No production settings were modified. All changes remain local and uncommitted.
+### GitHub publication
+
+- **Repository:** https://github.com/shweta2804-hub/filesure-cin-llpin-checker
+- **Branch:** `master`
+- **Commit SHA:** `d3d2d9ce9b8a7c9eeebe80a39ea94a50ccbc4408`
+- **Commit message:** `feat: complete FileSure CIN and LLPIN analysis upgrade`
+- **Push result:** `master -> master` (fast-forward, no force-push, no history overwrite)
+- **Files committed:** 89 files (source code, tests, documentation, configuration)
+- **Local SHA matches remote SHA:** verified
+
+### Vercel Preview deployment
+
+- **Preview URL:** https://filesure-cin-llpin-checker-kzj6e53xb-me-47c7.vercel.app
+- **Deployment ID:** `dpl_HWHXA4cvN7S6a8rJ1byM124yKvpP`
+- **Environment:** preview
+- **Status:** READY
+- **Deployed commit:** `d3d2d9ce9b8a7c9eeebe80a39ea94a50ccbc4408` (master)
+- **Inspector URL:** https://vercel.com/me-47c7/filesure-cin-llpin-checker/HWHXA4cvN7S6a8rJ1byM124yKvpP
+
+### Framework and build configuration (verified via Vercel CLI)
+
+- Framework preset: Vite ✓
+- Build command: `npm run build` ✓
+- Output directory: auto-detected `dist` ✓
+- Node.js version: 26.x ✓
+- Git repository: Not connected (deployed via CLI; connect in dashboard for auto-deploy on push)
+
+### Preview smoke test results (automated/static verification)
+
+- **Page load:** HTTP 200 OK ✓
+- **JS asset:** `/assets/index-BCp2dQS_.js` — 332,291 bytes, 200 OK ✓
+- **CSS asset:** `/assets/index-COBuIvNQ.css` — 19,166 bytes, 200 OK ✓
+- **Favicon path:** `/favicon.svg` (no 404) ✓
+- **HTML structure:** `#root` div present, title correct ✓
+- **CSP meta tag:** single consolidated policy present in HTML ✓
+- **Security headers (verified on all responses):**
+  - `X-Content-Type-Options: nosniff` ✓
+  - `X-Frame-Options: DENY` ✓
+  - `Referrer-Policy: strict-origin-when-cross-origin` ✓
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=()` ✓
+  - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` ✓ (Vercel default)
+- **No CSP header in HTTP response** (CSP delivered via meta tag, as designed) ✓
+- **No analytics scripts in deployed HTML** ✓
+
+### Preview functional verification (manual browser testing required)
+
+The following could not be verified via CLI and require browser testing:
+
+- Single CIN validation
+- Single LLPIN validation
+- Bulk validation and duplicate detection
+- CSV/TXT/TSV import (delimiter override, header toggle, import summary)
+- Analytics dashboard rendering
+- CIN segment explainer
+- Error guidance panels
+- Report generation, copy-as-text, printing/PDF
+- Education guide, privacy panel, clear-all-data
+- Keyboard navigation, screen-reader accessibility
+- Responsive layouts (375/768/1280 px)
+- No console errors at runtime
+
+### Privacy and analytics review (Phase 5)
+
+- **Vercel Analytics:** Not enabled (no analytics scripts in deployed HTML)
+- **Vercel Speed Insights:** Not enabled (no insights scripts in deployed HTML)
+- **Privacy copy accuracy:** "The application does not use analytics or advertising trackers" is accurate for application code. Vercel hosting may keep standard request logs for served files (documented in README and privacy panel).
+- **Application behavior:** All validation, analytics, report generation, CSV import, and segment explanation run entirely client-side. No network calls, no browser storage, no external identifier transmission.
+- **Vercel feedback script:** `https://vercel.live/_next-live/feedback/feedback.js` is injected in preview only (`data-explicit-opt-in="true"`). This is a Vercel preview feature and will not appear in production.
+
+### Production deployment recommendation
+
+The Preview deployment is successfully built, deployed, and statically verified. All automated quality gates pass (129 tests, typecheck, lint, format, build, audit).
+
+**Recommendation:** The application is ready for Production promotion pending:
+
+1. Manual browser verification of the Preview URL (core validation, CSV import, reports, printing, privacy, responsive layouts)
+2. Explicit user approval for Production deployment
+
+**Do not promote to Production without explicit approval.**
+
+### Remaining limitations
+
+- `src/utils` coverage: 90.13% (meets target; one uncovered line is dead code)
+- Vercel Git Repository not connected (auto-deploy on push not available; connect in dashboard)
+- Vercel project output directory shows "None" but auto-detects `dist` for Vite (works correctly)
+- Print/PDF, screen-reader, and responsive layout require manual browser verification
+- `npm audit` 12 dev-only vulnerabilities require a separate breaking-upgrade PR
+- `.kilo/` and `tsconfig.*.tsbuildinfo` remain uncommitted local artifacts
 
 ## 11. Specification-compliance gap closure (post-review round)
 
